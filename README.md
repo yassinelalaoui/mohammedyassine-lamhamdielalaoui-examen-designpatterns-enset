@@ -28,7 +28,7 @@ L'interface permet la création d'un colis, l'ajout et la suppression de tronço
 | c | State | `EtatExpeditionTest` |
 | d | Observer | `ObserverTest` |
 | e | Decorator | `TarificationTest` |
-| f | `LoggingAspect` | Logs de `mvn clean verify` |
-| g | `SecurityAspect` | `SecuriteEtIntegrationTest.aspectRefuseSansRoleEtClient` |
+| f | `LoggingAspect` | `AspectRefusTest` et logs de `mvn clean verify` |
+| g | `SecurityAspect` | `AspectRefusTest`, `SecuriteEtIntegrationTest` |
 
 Le rapport final indique séparément les preuves effectivement produites et les limitations de l'environnement.

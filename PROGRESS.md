@@ -14,4 +14,5 @@
 - Interface JavaFX enrichie : création, itinéraire, tarifs, options, rôle, transitions et notifications.
 - `mvn javafx:run` a démarré sans exception ; contrôle visuel bloqué par l'indisponibilité du canal natif.
 - Changement de politique verrouillé après expédition ; `mvn clean verify` : 11 tests réussis, 0 échec.
+- Ordre des aspects contrôlé : refus CLIENT journalisé comme exception, sans transition ni notification. `mvn clean verify` : 12 tests réussis, 0 échec.
 - Limitations : pas de capture Playwright/JavaFX native, pas de scénario GUI automatisé.
