@@ -1,0 +1,1 @@
+package ma.enset.logistique.strategy; import ma.enset.logistique.model.*; public final class TarifExpress implements PolitiqueTarifaire { public double calculerCout(double p,double d){return 10+0.12*d+2*p;} }

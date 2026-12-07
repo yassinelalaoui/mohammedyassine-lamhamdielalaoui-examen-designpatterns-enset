@@ -1,0 +1,3 @@
+package ma.enset.logistique.application;
+import javafx.application.Application; import javafx.scene.Scene; import javafx.scene.control.*; import javafx.scene.layout.*; import javafx.stage.Stage;
+public final class LogistiqueApplication extends Application { public void start(Stage stage){Label titre=new Label("Gestion des expéditions"); titre.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;"); VBox root=new VBox(16,titre,new Label("Tableau de bord"),new Label("Préparation: 0    En transit: 0    Livrées: 0"),new Button("Créer une expédition"));root.setStyle("-fx-padding: 32; -fx-background-color: #eef4fb;");stage.setTitle("ENSET - Design Patterns");stage.setScene(new Scene(root,640,360));stage.show();} public static void main(String[] args){launch(args);} }

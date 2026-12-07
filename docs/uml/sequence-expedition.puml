@@ -1,0 +1,9 @@
+@startuml
+actor Agent
+participant Expedition
+participant EtatPreparation
+Agent -> Expedition : expedier()
+Expedition -> EtatPreparation : expedier(expedition)
+EtatPreparation -> Expedition : changerEtat(EnTransit)
+Expedition -> Agent : notification
+@enduml

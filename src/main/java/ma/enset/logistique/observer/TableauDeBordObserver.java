@@ -1,0 +1,1 @@
+package ma.enset.logistique.observer; import ma.enset.logistique.model.*; public final class TableauDeBordObserver implements ExpeditionObserver { private int notifications; public void onEtatChanged(Expedition e,EtatExpedition a,EtatExpedition n){notifications++;} public int notifications(){return notifications;} }

@@ -1,0 +1,5 @@
+@startuml
+[*] --> Préparation
+Préparation --> "En transit" : expedier()
+"En transit" --> Livrée : confirmerLivraison()
+@enduml

@@ -1,0 +1,2 @@
+package ma.enset.logistique.model;
+public final class EtatPreparation implements EtatExpedition { public void expedier(Expedition e){if(!e.itineraireValide())throw new ExpeditionException("Itinéraire invalide");e.changerEtat(new EtatEnTransit());} public void confirmerLivraison(Expedition e){throw new ExpeditionException("Expédition non expédiée");} public void modifierItineraire(Expedition e,Troncon t){e.ajouterInterne(t);} public String nom(){return "Préparation";} }

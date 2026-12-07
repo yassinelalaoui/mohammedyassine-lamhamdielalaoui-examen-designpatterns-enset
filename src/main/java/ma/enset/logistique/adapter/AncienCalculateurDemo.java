@@ -1,0 +1,1 @@
+package ma.enset.logistique.adapter; public final class AncienCalculateurDemo implements AncienCalculateur { public int prixCentimes(int g,double d){return Math.toIntExact(Math.round(500+8*d+Math.round(g/1000.0)*150));} }

@@ -1,0 +1,12 @@
+@startuml
+package model
+package strategy
+package adapter
+package decorator
+package observer
+package security
+model ..> strategy
+model ..> decorator
+model ..> observer
+model ..> security
+@enduml

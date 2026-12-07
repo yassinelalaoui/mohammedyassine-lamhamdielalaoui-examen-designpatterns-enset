@@ -1,0 +1,31 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Colis { reference : String; poids : double }
+class Site { code : String; nom : String; type : TypeSite }
+class Troncon { distance : double; calculerCout() }
+class Expedition { estimerCout(); expedier(); confirmerLivraison() }
+interface PolitiqueTarifaire { calculerCout(poids, distance) }
+class TarifStandard
+class TarifExpress
+abstract class PolitiqueTarifaireDecorator
+class SuiviRenforceDecorator
+class ManutentionSpecialeDecorator
+interface EtatExpedition
+class EtatPreparation
+class EtatEnTransit
+class EtatLivree
+interface ExpeditionObserver
+Expedition *-- Colis
+Expedition *-- "1..*" Troncon
+Troncon --> Site
+Troncon --> PolitiqueTarifaire
+PolitiqueTarifaire <|.. TarifStandard
+PolitiqueTarifaire <|.. TarifExpress
+PolitiqueTarifaire <|.. PolitiqueTarifaireDecorator
+PolitiqueTarifaireDecorator <|-- SuiviRenforceDecorator
+PolitiqueTarifaireDecorator <|-- ManutentionSpecialeDecorator
+EtatExpedition <|.. EtatPreparation
+EtatExpedition <|.. EtatEnTransit
+EtatExpedition <|.. EtatLivree
+Expedition o--> ExpeditionObserver
+@enduml

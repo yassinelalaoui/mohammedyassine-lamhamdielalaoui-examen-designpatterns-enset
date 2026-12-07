@@ -1,0 +1,1 @@
+package ma.enset.logistique.decorator; import ma.enset.logistique.model.*; public abstract class PolitiqueTarifaireDecorator implements PolitiqueTarifaire { protected final PolitiqueTarifaire delegate; protected PolitiqueTarifaireDecorator(PolitiqueTarifaire d){delegate=d;} }

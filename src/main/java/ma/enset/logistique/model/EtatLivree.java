@@ -1,0 +1,2 @@
+package ma.enset.logistique.model;
+public final class EtatLivree implements EtatExpedition { public void expedier(Expedition e){throw new ExpeditionException("Expédition livrée");} public void confirmerLivraison(Expedition e){throw new ExpeditionException("Déjà livrée");} public void modifierItineraire(Expedition e,Troncon t){throw new ExpeditionException("Expédition livrée");} public String nom(){return "Livrée";} }

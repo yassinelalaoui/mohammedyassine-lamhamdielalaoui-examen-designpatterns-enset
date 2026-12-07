@@ -1,0 +1,2 @@
+package ma.enset.logistique.model;
+public final class EtatEnTransit implements EtatExpedition { public void expedier(Expedition e){throw new ExpeditionException("Déjà en transit");} public void confirmerLivraison(Expedition e){e.changerEtat(new EtatLivree());} public void modifierItineraire(Expedition e,Troncon t){throw new ExpeditionException("Itinéraire verrouillé");} public String nom(){return "En transit";} }

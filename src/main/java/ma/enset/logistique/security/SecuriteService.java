@@ -1,0 +1,1 @@
+package ma.enset.logistique.security; public final class SecuriteService { private Role role; public void definirRole(Role r){role=r;} public void verifierAgent(){if(role!=Role.AGENT)throw new SecuriteException("Rôle AGENT requis");} public Role role(){return role;} }

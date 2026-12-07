@@ -1,0 +1,3 @@
+package ma.enset.logistique;
+import ma.enset.logistique.model.*; import ma.enset.logistique.strategy.*; import ma.enset.logistique.observer.*; import org.junit.jupiter.api.Test; import static org.junit.jupiter.api.Assertions.*;
+class ObserverTest { @Test void notificationEtDesabonnement(){var a=new Site("A","A",TypeSite.DEPOT);var b=new Site("B","B",TypeSite.CENTRE_TRI);var e=new Expedition("E",new Colis("C",1));e.ajouterTroncon(new Troncon(a,b,1,new TarifStandard()));var o=new TableauDeBordObserver();e.abonner(o);e.expedier();assertEquals(1,o.notifications());e.desabonner(o);e.confirmerLivraison();assertEquals(1,o.notifications());} }

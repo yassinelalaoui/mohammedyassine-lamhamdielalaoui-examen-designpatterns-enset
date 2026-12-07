@@ -1,0 +1,1 @@
+package ma.enset.logistique.service; import java.util.*; public final class JournalisationService { private final List<String> lignes=new ArrayList<>(); public void succes(String c,String m){lignes.add("[INFO] "+c+"."+m+" - SUCCESS");} public void erreur(String c,String m){lignes.add("[ERROR] "+c+"."+m+" - EXCEPTION");} public List<String> lignes(){return List.copyOf(lignes);} }

@@ -1,0 +1,1 @@
+package ma.enset.logistique.decorator; import ma.enset.logistique.model.*; public final class SuiviRenforceDecorator extends PolitiqueTarifaireDecorator { public SuiviRenforceDecorator(PolitiqueTarifaire d){super(d);} public double calculerCout(double p,double d){return delegate.calculerCout(p,d)+3;} }

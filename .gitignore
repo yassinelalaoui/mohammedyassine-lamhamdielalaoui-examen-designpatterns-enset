@@ -1,0 +1,10 @@
+target/
+.m2/
+.vendor/
+*.class
+*.log
+.idea/
+*.iml
+docs/screenshots/*.png
+docs/report/*.pdf
+*.zip
