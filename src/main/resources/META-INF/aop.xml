@@ -1,0 +1,7 @@
+<aspectj>
+  <aspects>
+    <aspect name="ma.enset.logistique.aspect.LoggingAspect"/>
+    <aspect name="ma.enset.logistique.aspect.SecurityAspect"/>
+  </aspects>
+  <weaver><include within="ma.enset.logistique..*"/></weaver>
+</aspectj>

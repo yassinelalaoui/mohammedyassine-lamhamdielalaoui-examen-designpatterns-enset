@@ -4,9 +4,11 @@
 
 - Dépôt existant vérifié : branche `main`, remote GitHub présent, aucun commit initial.
 - Java 21.0.6, Maven 3.9.9 et Git 2.45.1 disponibles.
-- PDF original non présent dans les pièces accessibles ; implémentation basée sur le cahier des charges collé.
+- PDF original reçu ensuite : deux pages lues et exigences vérifiées.
 - Initialisation du projet en cours.
 - Projet Maven compilé avec `mvn clean verify` : BUILD SUCCESS.
 - 9 tests exécutés, 9 réussis, 0 échec, 0 erreur, 0 ignoré.
 - Rapport PDF généré et vérifié par extraction : 4 pages, 4907 caractères.
-- Limitations conservées honnêtement : pas de PDF original accessible, pas de capture Playwright/JavaFX native, AspectJ non tissé.
+- AspectJ activé par agent : contrôle de rôle et journalisation observés pendant les tests.
+- Nouvelle validation `mvn clean verify` : 10 tests, 10 réussis, 0 échec.
+- Limitations : pas de capture Playwright/JavaFX native ; interface JavaFX minimale.
