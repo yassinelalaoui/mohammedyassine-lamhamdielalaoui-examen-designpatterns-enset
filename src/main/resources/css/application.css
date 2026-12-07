@@ -1,0 +1,7 @@
+.root { -fx-font-family: "Segoe UI", sans-serif; -fx-background-color: #f2f6fb; }
+.title { -fx-background-color: #102b4e; -fx-text-fill: white; -fx-font-size: 25px; -fx-font-weight: bold; -fx-padding: 20 28; }
+.sidebar { -fx-background-color: #dce8f4; -fx-padding: 22; }
+.content { -fx-padding: 26; }
+.button { -fx-background-color: #1b4f82; -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 9 13; }
+.button:hover { -fx-background-color: #123b64; }
+.label { -fx-text-fill: #17324d; }

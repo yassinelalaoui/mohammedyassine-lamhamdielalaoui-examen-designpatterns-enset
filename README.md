@@ -17,6 +17,8 @@ mvn javafx:run
 
 `src/main/java/ma/enset/logistique` contient le domaine, les patterns, les services et l'application JavaFX. `src/test` contient les tests. `docs/uml` contient les sources PlantUML.
 
+L'interface permet la création d'un colis, l'ajout et la suppression de tronçons, la sélection de trois tarifs et des options, l'estimation, les transitions, le choix du rôle de démonstration et l'affichage des événements. Le lancement `mvn javafx:run` a été observé sans erreur ; les interactions graphiques n'ont pas été automatisées.
+
 ## Traçabilité
 
 | Exigence | Solution | Validation |

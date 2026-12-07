@@ -16,4 +16,4 @@ Les tests couvrent les formules Standard, Express et Adapter, le cumul +3 DH/+7 
 Builder pour construire une expédition cohérente, Factory pour centraliser le choix des politiques et Command pour historiser les opérations. Ces trois améliorations sont proposées et non déclarées comme implémentées.
 
 ## Limites honnêtes
-Le PDF original de deux pages a été lu. Playwright MCP et une session de capture JavaFX native ne sont pas accessibles ; aucune capture non exécutée n'est présentée comme preuve. L'interface JavaFX reste minimale.
+Le PDF original de deux pages a été lu. L'interface JavaFX permet maintenant de créer et suivre une expédition, mais ses scénarios n'ont pas été automatisés. Le canal natif de capture de fenêtre et Playwright MCP ne sont pas disponibles ; aucune capture non exécutée n'est présentée comme preuve.

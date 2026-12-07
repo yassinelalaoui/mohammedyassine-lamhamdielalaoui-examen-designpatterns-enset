@@ -11,4 +11,7 @@
 - Rapport PDF généré et vérifié par extraction : 4 pages, 4907 caractères.
 - AspectJ activé par agent : contrôle de rôle et journalisation observés pendant les tests.
 - Nouvelle validation `mvn clean verify` : 10 tests, 10 réussis, 0 échec.
-- Limitations : pas de capture Playwright/JavaFX native ; interface JavaFX minimale.
+- Interface JavaFX enrichie : création, itinéraire, tarifs, options, rôle, transitions et notifications.
+- `mvn javafx:run` a démarré sans exception ; contrôle visuel bloqué par l'indisponibilité du canal natif.
+- Changement de politique verrouillé après expédition ; `mvn clean verify` : 11 tests réussis, 0 échec.
+- Limitations : pas de capture Playwright/JavaFX native, pas de scénario GUI automatisé.
