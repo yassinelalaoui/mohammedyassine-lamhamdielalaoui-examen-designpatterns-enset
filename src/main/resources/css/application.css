@@ -5,3 +5,4 @@
 .button { -fx-background-color: #1b4f82; -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 9 13; }
 .button:hover { -fx-background-color: #123b64; }
 .label { -fx-text-fill: #17324d; }
+.title.label { -fx-text-fill: white; }

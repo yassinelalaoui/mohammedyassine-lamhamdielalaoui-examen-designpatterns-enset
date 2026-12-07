@@ -15,4 +15,7 @@
 - `mvn javafx:run` a démarré sans exception ; contrôle visuel bloqué par l'indisponibilité du canal natif.
 - Changement de politique verrouillé après expédition ; `mvn clean verify` : 11 tests réussis, 0 échec.
 - Ordre des aspects contrôlé : refus CLIENT journalisé comme exception, sans transition ni notification. `mvn clean verify` : 12 tests réussis, 0 échec.
+- PlantUML 1.2026.10 : cinq diagrammes SVG/PNG générés et la syntaxe contrôlée.
+- Capture native JavaFX du tableau de bord produite par `Scene.snapshot`, inspectée puis corrigée pour le contraste du titre.
+- Rapport PDF enrichi des figures UML, résultats Surefire, capture native et extraits du code.
 - Limitations : pas de capture Playwright/JavaFX native, pas de scénario GUI automatisé.

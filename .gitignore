@@ -1,10 +1,9 @@
 target/
 .m2/
 .vendor/
+tmp/
 *.class
 *.log
 .idea/
 *.iml
-docs/screenshots/*.png
-docs/report/*.pdf
 *.zip

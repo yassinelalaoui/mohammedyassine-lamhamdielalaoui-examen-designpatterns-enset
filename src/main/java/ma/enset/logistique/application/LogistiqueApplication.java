@@ -1,12 +1,17 @@
 package ma.enset.logistique.application;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
+import javafx.embed.swing.SwingFXUtils;
+import javafx.scene.image.WritableImage;
+import javax.imageio.ImageIO;
+import java.nio.file.Path;
 import ma.enset.logistique.adapter.*;
 import ma.enset.logistique.decorator.*;
 import ma.enset.logistique.model.*;
@@ -77,6 +82,16 @@ public final class LogistiqueApplication extends Application {
     Scene scene = new Scene(root, 1050, 760);
     scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/application.css")).toExternalForm());
     stage.setTitle("ENSET - Design Patterns"); stage.setScene(scene); stage.show(); rafraichir();
+    String capture = System.getenv("LOGISTIQUE_CAPTURE");
+    if (capture != null && !capture.isBlank()) Platform.runLater(() -> {
+      try {
+        Path path = Path.of(capture).toAbsolutePath();
+        java.nio.file.Files.createDirectories(path.getParent());
+        WritableImage image = scene.snapshot(null);
+        ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", path.toFile());
+      } catch (Exception ex) { ex.printStackTrace(); }
+      finally { Platform.exit(); }
+    });
   }
   private ComboBox<Site> siteChoice() {
     ComboBox<Site> c = new ComboBox<>(FXCollections.observableArrayList(sites)); c.setPromptText("Site");

@@ -1,12 +1,41 @@
 @startuml
 skinparam classAttributeIconSize 0
-class Colis { reference : String; poids : double }
-class Site { code : String; nom : String; type : TypeSite }
-class Troncon { distance : double; calculerCout() }
-class Expedition { estimerCout(); expedier(); confirmerLivraison() }
-interface PolitiqueTarifaire { calculerCout(poids, distance) }
+class Colis {
+  -reference : String
+  -poids : double
+}
+class Site {
+  -code : String
+  -nom : String
+  -type : TypeSite
+}
+enum TypeSite {
+  DEPOT
+  CENTRE_TRI
+  POINT_RELAIS
+}
+class Troncon {
+  -siteDepart : Site
+  -siteArrivee : Site
+  -distance : double
+  -politiqueTarifaire : PolitiqueTarifaire
+  +cout(poids) : double
+}
+class Expedition {
+  -itineraire : List<Troncon>
+  -etat : EtatExpedition
+  +ajouterTroncon(t)
+  +estimerCout() : double
+  +expedier()
+  +confirmerLivraison()
+}
+interface PolitiqueTarifaire {
+  +calculerCout(poids, distance) : double
+}
 class TarifStandard
 class TarifExpress
+class PolitiqueTarifaireAdapter
+interface AncienCalculateur
 abstract class PolitiqueTarifaireDecorator
 class SuiviRenforceDecorator
 class ManutentionSpecialeDecorator
@@ -15,17 +44,33 @@ class EtatPreparation
 class EtatEnTransit
 class EtatLivree
 interface ExpeditionObserver
-Expedition *-- Colis
-Expedition *-- "1..*" Troncon
-Troncon --> Site
-Troncon --> PolitiqueTarifaire
+class TableauDeBordObserver
+class ServiceInformationClientObserver
+class LoggingAspect <<Aspect>>
+class SecurityAspect <<Aspect>>
+class ContexteSecurite
+Expedition *-- "1" Colis
+Expedition *-- "0..*" Troncon
+Troncon --> "1" Site : départ
+Troncon --> "1" Site : arrivée
+Site --> TypeSite
+Troncon --> "1" PolitiqueTarifaire
 PolitiqueTarifaire <|.. TarifStandard
 PolitiqueTarifaire <|.. TarifExpress
+PolitiqueTarifaire <|.. PolitiqueTarifaireAdapter
+PolitiqueTarifaireAdapter --> AncienCalculateur
 PolitiqueTarifaire <|.. PolitiqueTarifaireDecorator
+PolitiqueTarifaireDecorator o-- PolitiqueTarifaire
 PolitiqueTarifaireDecorator <|-- SuiviRenforceDecorator
 PolitiqueTarifaireDecorator <|-- ManutentionSpecialeDecorator
 EtatExpedition <|.. EtatPreparation
 EtatExpedition <|.. EtatEnTransit
 EtatExpedition <|.. EtatLivree
-Expedition o--> ExpeditionObserver
+Expedition --> "1" EtatExpedition
+Expedition o-- "0..*" ExpeditionObserver
+ExpeditionObserver <|.. TableauDeBordObserver
+ExpeditionObserver <|.. ServiceInformationClientObserver
+SecurityAspect ..> ContexteSecurite
+SecurityAspect ..> Expedition
+LoggingAspect ..> Expedition
 @enduml

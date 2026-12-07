@@ -1,0 +1,12 @@
+@startuml
+actor Client
+participant "LoggingAspect" as L
+participant "SecurityAspect" as S
+participant Expedition as E
+Client -> L : expedier()
+L -> S : contrôle d'accès
+S --> L : SecuriteException
+L -> L : journaliser EXCEPTION
+L --> Client : refus
+note over E : état inchangé, aucune notification
+@enduml

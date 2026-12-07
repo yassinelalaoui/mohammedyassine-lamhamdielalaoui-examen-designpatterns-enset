@@ -19,6 +19,8 @@ mvn javafx:run
 
 L'interface permet la création d'un colis, l'ajout et la suppression de tronçons, la sélection de trois tarifs et des options, l'estimation, les transitions, le choix du rôle de démonstration et l'affichage des événements. Le lancement `mvn javafx:run` a été observé sans erreur ; les interactions graphiques n'ont pas été automatisées.
 
+Les diagrammes générés (`docs/uml/*.svg` et `*.png`) et une capture native du tableau de bord (`docs/screenshots/21-javafx-dashboard.png`) sont inclus. Pour reproduire cette capture sous Windows : définir `LOGISTIQUE_CAPTURE=docs/screenshots/21-javafx-dashboard.png` puis lancer `mvn javafx:run`.
+
 ## Traçabilité
 
 | Exigence | Solution | Validation |

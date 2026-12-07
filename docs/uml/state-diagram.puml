@@ -1,5 +1,11 @@
 @startuml
-[*] --> Préparation
-Préparation --> "En transit" : expedier()
-"En transit" --> Livrée : confirmerLivraison()
+[*] --> Preparation
+state "Préparation" as Preparation
+state "En transit" as Transit
+state "Livrée" as Livree
+Preparation --> Transit : expedier() [itinéraire valide et AGENT]
+Transit --> Livree : confirmerLivraison() [AGENT]
+Preparation : modification itinéraire autorisée
+Transit : itinéraire verrouillé
+Livree : itinéraire verrouillé
 @enduml
