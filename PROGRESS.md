@@ -18,4 +18,5 @@
 - PlantUML 1.2026.10 : cinq diagrammes SVG/PNG générés et la syntaxe contrôlée.
 - Capture native JavaFX du tableau de bord produite par `Scene.snapshot`, inspectée puis corrigée pour le contraste du titre.
 - Rapport PDF enrichi des figures UML, résultats Surefire, capture native et extraits du code.
+- PyAutoGUI 0.9.54 installé localement dans `.vendor` ; capture de la fenêtre JavaFX vérifiée dans `docs/screenshots/22-javafx-pyautogui.png`.
 - Limitations : pas de capture Playwright/JavaFX native, pas de scénario GUI automatisé.

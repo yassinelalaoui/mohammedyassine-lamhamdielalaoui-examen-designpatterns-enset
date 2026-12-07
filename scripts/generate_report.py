@@ -55,6 +55,10 @@ capture = root / 'docs' / 'screenshots' / '21-javafx-dashboard.png'
 if capture.exists():
     image = Image(str(capture), width=16*cm, height=16*cm*760/1050)
     story += [image, p('Figure 6. Tableau de bord JavaFX réel après le démarrage. Cette image prouve l’affichage initial, pas les interactions métier.')]
+capture_pyautogui = root / 'docs' / 'screenshots' / '22-javafx-pyautogui.png'
+if capture_pyautogui.exists():
+    story += [PageBreak(), p('Annexe C. Capture de fenêtre PyAutoGUI', 'TitreFr')]
+    story += [Image(str(capture_pyautogui), width=16*cm, height=16*cm*799/1066), p('Figure 7. Fenêtre JavaFX native capturée par PyAutoGUI après activation de la fenêtre ciblée.')]
 story += [PageBreak(), p('Annexe D. Extraits du code final', 'TitreFr')]
 for title, rel, needles in [
     ('Tarif Standard', 'src/main/java/ma/enset/logistique/strategy/TarifStandard.java', ['calculerCout']),

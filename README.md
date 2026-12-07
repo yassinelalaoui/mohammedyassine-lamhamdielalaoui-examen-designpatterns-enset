@@ -21,6 +21,8 @@ L'interface permet la création d'un colis, l'ajout et la suppression de tronço
 
 Les diagrammes générés (`docs/uml/*.svg` et `*.png`) et une capture native du tableau de bord (`docs/screenshots/21-javafx-dashboard.png`) sont inclus. Pour reproduire cette capture sous Windows : définir `LOGISTIQUE_CAPTURE=docs/screenshots/21-javafx-dashboard.png` puis lancer `mvn javafx:run`.
 
+Une seconde capture native a été faite avec PyAutoGUI 0.9.54 : `docs/screenshots/22-javafx-pyautogui.png`. Pour la refaire, lancer d'abord `mvn javafx:run`, puis installer `python -m pip install pyautogui` dans son environnement Python et exécuter `python scripts/capture_javafx.py`. Le script cible la fenêtre exacte `ENSET - Design Patterns` et active celle-ci avant de capturer sa zone. Vérifier visuellement l'image avant de la partager.
+
 ## Traçabilité
 
 | Exigence | Solution | Validation |
