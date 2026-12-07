@@ -82,6 +82,33 @@ public final class LogistiqueApplication extends Application {
     Scene scene = new Scene(root, 1050, 760);
     scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/application.css")).toExternalForm());
     stage.setTitle("ENSET - Design Patterns"); stage.setScene(scene); stage.show(); rafraichir();
+    if ("1".equals(System.getenv("LOGISTIQUE_EVIDENCE"))) {
+      Platform.runLater(() -> {
+        try {
+          reference.setText("COLIS-2026"); poids.setText("2"); creer.fire();
+          captureScene(scene, "22-javafx-creation-colis.png");
+          depart.setValue(sites.get(0)); arrivee.setValue(sites.get(1)); distance.setText("350"); ajouter.fire();
+          captureScene(scene, "23-javafx-itineraire.png");
+          estimer.fire();
+          if (Math.abs(selection().estimerCout()-36)>0.001) throw new IllegalStateException("Estimation standard incorrecte");
+          captureScene(scene, "09-estimation-standard-36dh.png");
+          supprimer.fire(); suivi.setSelected(true); manutention.setSelected(true); ajouter.fire(); estimer.fire();
+          if (Math.abs(selection().estimerCout()-46)>0.001) throw new IllegalStateException("Estimation avec options incorrecte");
+          captureScene(scene, "24-javafx-options-46dh.png");
+          role.setValue(Role.CLIENT); expedier.fire();
+          if (!(selection().etat() instanceof EtatPreparation)) throw new IllegalStateException("Refus CLIENT non appliqué");
+          captureScene(scene, "27-javafx-acces-refuse.png");
+          role.setValue(Role.AGENT); expedier.fire();
+          if (!(selection().etat() instanceof EtatEnTransit)) throw new IllegalStateException("Transit absent");
+          captureScene(scene, "25-javafx-expedition-transit.png");
+          livrer.fire();
+          if (!(selection().etat() instanceof EtatLivree)) throw new IllegalStateException("Livraison absente");
+          captureScene(scene, "26-javafx-expedition-livree.png");
+        } catch (Exception ex) { ex.printStackTrace(); }
+        finally { Platform.exit(); }
+      });
+      return;
+    }
     String capture = System.getenv("LOGISTIQUE_CAPTURE");
     if (capture != null && !capture.isBlank()) Platform.runLater(() -> {
       try {
@@ -92,6 +119,12 @@ public final class LogistiqueApplication extends Application {
       } catch (Exception ex) { ex.printStackTrace(); }
       finally { Platform.exit(); }
     });
+  }
+  private void captureScene(Scene scene, String nom) throws Exception {
+    Path path = Path.of("docs", "screenshots", nom).toAbsolutePath();
+    java.nio.file.Files.createDirectories(path.getParent());
+    ImageIO.write(SwingFXUtils.fromFXImage(scene.snapshot(null), null), "png", path.toFile());
+    System.out.println("EVIDENCE " + path);
   }
   private ComboBox<Site> siteChoice() {
     ComboBox<Site> c = new ComboBox<>(FXCollections.observableArrayList(sites)); c.setPromptText("Site");

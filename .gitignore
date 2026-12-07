@@ -7,3 +7,22 @@ tmp/
 .idea/
 *.iml
 *.zip
+
+# Local planning and submission material
+/PLAN.md
+/PROGRESS.md
+/docs/REPORT.md
+/docs/report/
+/docs/evidence/
+/docs/screenshots/
+/scripts/
+
+# Editor and LaTeX working files
+/.codex/
+/.agents/
+/.vscode/
+*.aux
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
